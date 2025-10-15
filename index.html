@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Robux Tools — okfont.lol</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{ --bg:#0a0a16; --card:rgba(255,255,255,0.06); --border:rgba(255,255,255,0.15); --muted:rgba(255,255,255,0.65); --text:#fff; --accent:#6366f1; --accent2:#e879f9; --gold:#facc15; }
+*{box-sizing:border-box} html,body{height:100%}
+body{ margin:0;font-family:Inter,system-ui,Segoe UI,Arial,Helvetica,sans-serif;color:var(--text);
+  background: radial-gradient(1200px 800px at 20% 0%, rgba(99,102,241,0.08), transparent 60%),
+              radial-gradient(1000px 600px at 80% 60%, rgba(232,121,249,0.06), transparent 60%),
+              var(--bg); overflow-x:hidden; }
+body::-webkit-scrollbar{display:none} body{scrollbar-width:none}
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+.topbar{ position:sticky;top:0;z-index:10;background:rgba(255,255,255,0.06); backdrop-filter: blur(12px); border-bottom:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center; padding:12px 16px; }
+.brand{font-weight:800;font-size:18px}
+.controls{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.control{display:flex;flex-direction:column;font-size:12px;gap:6px}
+.control label{color:var(--muted)}
+select, input[type=number]{ background: rgba(255,255,255,0.06); color:var(--text); border:1px solid var(--border); border-radius:12px; padding:10px 12px; outline:none; appearance: textfield; }
+input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{ -webkit-appearance: none; margin:0; }
+select{min-width:220px;}
+
+.pill{display:flex;background: rgba(255,255,255,0.06);border:1px solid var(--border);border-radius:999px;padding:4px;gap:4px}
+.pill button{border:0;background:transparent;color:var(--text);padding:6px 12px;border-radius:999px;cursor:pointer;transition:.15s}
+.pill button.active{background: var(--gold); color:#111; box-shadow:0 0 24px rgba(250,204,21,.4)}
+
+.iconbtn{border:1px solid var(--border);background: rgba(255,255,255,0.06);color:var(--text);border-radius:12px;padding:8px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.icon{width:18px;height:18px;display:inline-block}
+.icon-gear{mask: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22><path fill=%22%23fff%22 d=%22M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.5.5 0 00.12-.64l-1.92-3.32a.5.5 0 00-.6-.22l-2.39.96c-.5-.4-1.05-.72-1.63-.95l-.36-2.54a.5.5 0 00-.5-.43h-3.84a.5.5 0 00-.5.43l-.36 2.54c-.58.24-1.12.55-1.63.95l-2.39-.96a.5.5 0 00-.6.22L2.67 8.84a.5.5 0 00.12.64l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94L2.79 14.5a.5.5 0 00-.12.64l1.92 3.32c.13.23.39.32.6.22l2.39-.96c.51.4 1.05.72 1.63.95l.36 2.54c.04.25.25.43.5.43h3.84c.25 0 .46-.18.5-.43l.36-2.54c.58-.24 1.12-.55 1.63-.95l2.39.96c.22.1.48 0 .6-.22l1.92-3.32a.5.5 0 00-.12-.64l-2.03-1.56zM12 15.5A3.5 3.5 0 1115.5 12 3.5 3.5 0 0112 15.5z%22/></svg>') center/contain no-repeat; background:#fff}
+
+.panel{position:fixed;right:16px;top:64px;width:380px;background:rgba(0,0,0,0.7);border:1px solid var(--border);backdrop-filter:blur(10px);border-radius:16px;z-index:20}
+.panel.hidden{display:none}
+.panel-head{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-bottom:1px solid var(--border)}
+.panel-title{font-weight:700}
+.panel-body{padding:12px}
+.hr{height:1px;background:var(--border);margin:12px 0}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.grow{flex:1}
+.btn{border:1px solid var(--border);background:rgba(255,255,255,0.08);color:var(--text);border-radius:10px;padding:8px 12px;cursor:pointer}
+.btn.ghost{background:transparent}
+.link{border:1px solid var(--border);padding:6px 10px;border-radius:10px;text-decoration:none;color:var(--text)}
+.links{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.muted{color:var(--muted)} .small{font-size:12px}
+
+.wrap{position:relative;z-index:1;max-width:980px;margin:28px auto;padding:0 16px}
+.card{background:var(--card);backdrop-filter: blur(16px); border:1px solid var(--border); border-radius:22px; padding:22px; margin:22px 0}
+.card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+h2{margin:0;font-weight:800}
+.info{border:1px solid var(--border);background:rgba(255,255,255,0.06);color:var(--text);border-radius:999px;padding:6px 12px;cursor:pointer}
+.infobox{border:1px solid var(--border);background:rgba(0,0,0,0.5);border-radius:12px;padding:10px;margin:12px 0}
+
+.seg{display:flex;gap:10px;margin:10px 0 14px;flex-wrap:wrap}
+.segbtn{border:1px solid var(--border);background:rgba(255,255,255,0.06);color:var(--text);border-radius:999px;padding:10px 14px;cursor:pointer;transition:.15s}
+.segbtn.active{background:linear-gradient(90deg,var(--accent),var(--accent2));}
+
+.field{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;margin:12px 0}
+.field .suffix,.field .prefix{opacity:.7;padding:10px 10px;background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:10px}
+.field input{width:100%}
+.field input:focus{outline:2px solid rgba(99,102,241,.35)}
+
+.big{padding:16px 12px;text-align:center}
+.bignum{font-size:54px;font-weight:800;background:linear-gradient(90deg,#e9d5ff,#c7d2fe);-webkit-background-clip:text;background-clip:text;color:transparent}
+.foot{opacity:.8;text-align:center;padding:32px 0;font-size:12px}
+
+.hidden{display:none}
+.mode.hidden{display:none}
+.pill.btn{padding:8px 14px}
+</style>
+</head>
+<body>
+  <canvas id="universe" class="bg" aria-hidden="true"></canvas>
+  <canvas id="cursorTrail" class="bg" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <div class="brand">Robux Tools</div>
+
+    <div class="controls">
+      <div class="control">
+        <label>Currency</label>
+        <select id="currency"></select>
+      </div>
+
+      <div class="control">
+        <label>Roblox Premium</label>
+        <div class="pill" id="premiumSwitch">
+          <button data-val="yes">Yes</button>
+          <button data-val="no" class="active">No</button>
+        </div>
+      </div>
+
+      <div class="control">
+        <button id="settingsBtn" class="iconbtn" title="Settings">
+          <span class="icon icon-gear"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="settingsPanel" class="panel hidden" role="dialog" aria-modal="true">
+    <div class="panel-head">
+      <div class="panel-title">Preferences</div>
+      <button class="iconbtn" id="closeSettings" aria-label="Close">✖</button>
+    </div>
+    <div class="panel-body">
+      <label class="check"><input type="checkbox" id="prefBackground" checked> Animated background</label>
+      <label class="check"><input type="checkbox" id="prefTrail" checked> Cursor star trail</label>
+      <label class="check"><input type="checkbox" id="prefPulses" checked> Click pulses</label>
+      <label class="check"><input type="checkbox" id="prefBadge"> Show pack mode badge</label>
+      <div class="hr"></div>
+      <div class="row">
+        <label class="w100">Custom FX (1 USD =&gt; ? in selected currency)</label>
+        <input id="customFx" type="number" step="0.0001" placeholder="Leave blank to use default" onwheel="this.blur()">
+        <button id="applyFx" class="btn">Apply</button>
+        <button id="resetFx" class="btn ghost">Reset</button>
+      </div>
+      <div class="hr"></div>
+      <div class="links">
+        <a href="https://www.roblox.com/users/717397816/profile" target="_blank" rel="noreferrer" class="link" aria-label="Roblox profile">🧱 Roblox</a>
+        <a href="https://discord.com/users/235185316518952970" target="_blank" rel="noreferrer" class="link" aria-label="Discord profile">💬 Discord</a>
+        <span class="muted">v1.0.0</span>
+      </div>
+    </div>
+  </div>
+
+  <main class="wrap">
+
+    <section class="card" id="devex">
+      <div class="card-head">
+        <h2>DevEx → <span id="devexCur">USD</span></h2>
+        <button class="info" data-target="devexInfo">Info</button>
+      </div>
+      <div id="devexInfo" class="infobox hidden">
+        Convert <b>Earned Robux</b> to your selected currency. Roblox increased the DevEx rate on <b>Sep 5, 2025 10:00 AM PT</b>. 
+        Choose the period of your earnings. <i>Before</i> uses 0.0035 per Robux; <i>After</i> uses 0.0038 per Robux.
+      </div>
+
+      <div class="seg">
+        <button class="segbtn" data-rate="after">Robux Earned After Rate Increase</button>
+        <button class="segbtn" data-rate="before">Robux Earned Before Rate Increase</button>
+      </div>
+
+      <label class="field">
+        <span>Earned Robux</span>
+        <input id="earnedRobux" type="number" inputmode="decimal" placeholder="e.g., 30000" onwheel="this.blur()">
+        <span class="suffix">Robux</span>
+      </label>
+
+      <div class="big">
+        <div class="muted small">Cash-out (<span class="curCodeOut"></span>)</div>
+        <div class="bignum" id="devexOut">£0.00</div>
+      </div>
+    </section>
+
+    <section class="card" id="tax">
+      <div class="card-head">
+        <h2>Tax Loss Calculator</h2>
+        <button class="info" data-target="taxInfo">Info</button>
+      </div>
+      <div id="taxInfo" class="infobox hidden">
+        Roblox marketplace takes ~30% in fees. Enter a <b>target Robux amount</b> and we’ll calculate the <b>list price</b> that nets you that amount after fees. Enable <b>Split tax 50/50</b> to simulate sharing the fee with buyers.
+      </div>
+
+      <div class="row">
+        <label class="field grow">
+          <span>Enter amount (Robux)</span>
+          <input id="taxBase" type="number" inputmode="decimal" placeholder="e.g., 1000" onwheel="this.blur()">
+          <span class="suffix">Robux</span>
+        </label>
+        <button id="splitBtn" class="btn pill">Split tax 50/50</button>
+      </div>
+
+      <div class="big">
+        <div class="bignum" id="taxOut"></div>
+      </div>
+    </section>
+
+    <section class="card" id="conv">
+      <div class="card-head">
+        <h2>Robux Converter</h2>
+        <button class="info" data-target="convInfo">Info</button>
+      </div>
+      <div id="convInfo" class="infobox hidden">
+        Swap between <b><span class="curCodeOut"></span> → Robux</b> and <b>Robux → <span class="curCodeOut"></span></b>. We use per-market packs where available; otherwise we approximate by converting UK packs to your currency and rounding.
+      </div>
+
+      <div class="seg">
+        <button class="segbtn" data-mode="fiat2r">£ → Robux</button>
+        <button class="segbtn" data-mode="r2fiat">Robux → £</button>
+      </div>
+
+      <div id="fiat2r" class="mode">
+        <label class="field">
+          <span>Amount (<span class="curCodeOut"></span>)</span>
+          <input id="moneyIn" type="number" inputmode="decimal" placeholder="enter amount" onwheel="this.blur()">
+          <span id="curSymbol" class="prefix">£</span>
+        </label>
+        <div class="big">
+          <div class="muted small">You get</div>
+          <div class="bignum" id="rOut">0 Robux</div>
+          <div class="muted small" id="packHint1"></div>
+        </div>
+      </div>
+
+      <div id="r2fiat" class="mode hidden">
+        <label class="field">
+          <span>Robux</span>
+          <input id="robuxIn" type="number" inputmode="decimal" placeholder="enter amount" onwheel="this.blur()">
+          <span class="suffix">Robux</span>
+        </label>
+        <div class="big">
+          <div class="muted small">Estimated cost</div>
+          <div class="bignum" id="mOut">£0.00</div>
+          <div class="muted small" id="packHint2"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <p>Information purpose only. Verify rates on Roblox before purchasing or cashing out.</p>
+    </footer>
+
+  </main>
+
+<script>
+/* ========= Data ========= */
+const CURRENCIES = [
+  { code: "USD", name: "United States", symbol: "$", usdTo: 1 },
+  { code: "GBP", name: "United Kingdom", symbol: "£", usdTo: 0.77 },
+  { code: "EUR", name: "Eurozone", symbol: "€", usdTo: 0.92 },
+  { code: "JPY", name: "Japan", symbol: "¥", usdTo: 156.0 },
+  { code: "CAD", name: "Canada", symbol: "$", usdTo: 1.36 },
+  { code: "AUD", name: "Australia", symbol: "$", usdTo: 1.54 },
+  { code: "NZD", name: "New Zealand", symbol: "$", usdTo: 1.67 },
+  { code: "INR", name: "India", symbol: "₹", usdTo: 83.0 },
+  { code: "BRL", name: "Brazil", symbol: "R$", usdTo: 5.2 },
+  { code: "MXN", name: "Mexico", symbol: "$", usdTo: 18.0 },
+  { code: "SEK", name: "Sweden", symbol: "kr", usdTo: 10.5 },
+  { code: "NOK", name: "Norway", symbol: "kr", usdTo: 10.9 },
+  { code: "DKK", name: "Denmark", symbol: "kr", usdTo: 6.9 },
+];
+
+const OLD_RATE = 0.0035, NEW_RATE = 0.0038, MARKETPLACE_TAX = 0.30;
+
+const GBP_PACKS = [
+  { price: 4.99, base: 500, bonus: 100 },
+  { price: 9.99, base: 1000, bonus: 200 },
+  { price: 19.99, base: 2000, bonus: 300 },
+  { price: 49.99, base: 5250, bonus: 750 },
+  { price: 99.99, base: 11000, bonus: 1000 },
+  { price: 199.99, base: 24000, bonus: 1500 }
+];
+
+/* ========= Helpers / State ========= */
+const $ = s=>document.querySelector(s), $$ = s=>Array.from(document.querySelectorAll(s));
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const load=(k,f)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??f}catch{return f}};
+
+let state = {
+  currency: load("rt_currency", "GBP"), usdTo: load("rt_usdTo", 0.77),
+  premium: load("rt_prem", false), rateMode: load("rt_rateMode", "after"),
+  earned: load("rt_earned", ""), taxBase: load("rt_tax", ""), split: load("rt_split", false),
+  convMode: load("rt_convMode", "fiat2r"), moneyIn: load("rt_moneyIn", ""), robuxIn: load("rt_robuxIn", ""),
+  effects: load("rt_effects", { background:true, trail:true, pulses:true, badge:false })
+};
+
+const fmtNumber=(n,d=0)=>Number.isFinite(n)?n.toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d}):"—";
+const fmtMoney=n=>{ const cur=CURRENCIES.find(c=>c.code===state.currency), sym=cur?cur.symbol:"£"; return sym+fmtNumber(n,2); };
+const snapPrice=n=>{ const f=Math.floor(n),a=f+0.49,b=f+0.99; return Math.max(0.49, Number((Math.abs(a-n)<Math.abs(b-n)?a:b).toFixed(2))); };
+
+/* Packs per currency (approximate by converting UK packs) */
+function packsForCurrency(){
+  const cur=CURRENCIES.find(c=>c.code===state.currency);
+  if(state.currency==="GBP") return GBP_PACKS.map(p=>({price:p.price,robux:state.premium?p.base+(p.bonus||0):p.base,official:true}));
+  const gbpPerUSD=CURRENCIES.find(c=>c.code==="GBP").usdTo, targetPerUSD=cur.usdTo;
+  return GBP_PACKS.map(p=>{
+    const price=snapPrice((p.price/gbpPerUSD)*targetPerUSD);
+    const robux=state.premium?p.base+(p.bonus||0):p.base;
+    return {price,robux,official:false};
+  });
+}
+
+function refreshCurrencyDecor(){
+  $$(".curCodeOut").forEach(el=>el.textContent=state.currency);
+  $("#devexCur").textContent=state.currency;
+  const cur=CURRENCIES.find(c=>c.code===state.currency);
+  $("#curSymbol").textContent=cur?cur.symbol:"£";
+  $$("#conv .seg .segbtn")[0].textContent=`${cur?cur.symbol:"£"} → Robux`;
+  $$("#conv .seg .segbtn")[1].textContent=`Robux → ${state.currency}`;
+}
+
+/* ========= DevEx ========= */
+function computeDevEx(){
+  const rate=state.rateMode==="before"?OLD_RATE:NEW_RATE;
+  const robux=parseFloat($("#earnedRobux").value);
+  const usd=(Number.isFinite(robux)?robux:0)*rate;
+  $("#devexOut").textContent=fmtMoney(usd*state.usdTo);
+}
+
+/* ========= Tax ========= */
+function computeTax(){
+  const t=parseFloat($("#taxBase").value);
+  const eff=state.split?(MARKETPLACE_TAX/2):MARKETPLACE_TAX;
+  const list=(!isNaN(t)&&t>0)?Math.ceil(t/(1-eff)):0;
+  $("#taxOut").textContent=t>0?`Price at ${fmtNumber(list)} ${state.split?"to split tax.":"to avoid tax."}`:"";
+}
+
+/* ========= Converter ========= */
+const bestByMoney=(a,p)=>p.reduce((x,y)=>Math.abs(y.price-a)<Math.abs(x.price-a)?y:x,p[0]);
+const bestByRobux=(r,p)=>p.reduce((x,y)=>Math.abs(y.robux-r)<Math.abs(x.robux-r)?y:x,p[0]);
+
+function computeConv(){
+  const packs=packsForCurrency();
+  if(state.convMode==="fiat2r"){
+    const amt=parseFloat($("#moneyIn").value)||0;
+    const best=bestByMoney(amt,packs), rate=best.robux/best.price, r=Math.floor(amt*rate);
+    $("#rOut").textContent=`${fmtNumber(r)} Robux`;
+    $("#packHint1").textContent=`Closest pack: ${fmtNumber(best.robux)} Robux for ${fmtMoney(best.price)} ${state.effects.badge?(best.official?"• official":"• approx"):""}`;
+    state.lastComputedRobux=r;
+  }else{
+    const r=parseFloat($("#robuxIn").value)||0;
+    const best=bestByRobux(r,packs), pricePer=best.price/best.robux, m=r*pricePer;
+    $("#mOut").textContent=fmtMoney(m);
+    $("#packHint2").textContent=`Closest pack: ${fmtNumber(best.robux)} Robux for ${fmtMoney(best.price)} ${state.effects.badge?(best.official?"• official":"• approx"):""}`;
+    state.lastComputedMoney=m;
+  }
+}
+
+/* ========= Init ========= */
+function initCurrency(){
+  const sel=$("#currency");
+  sel.innerHTML=CURRENCIES.map(c=>`<option value="${c.code}">${c.code} — ${c.name}</option>`).join("");
+  sel.value=state.currency;
+  sel.addEventListener("change",()=>{ state.currency=sel.value; const cur=CURRENCIES.find(c=>c.code===state.currency); state.usdTo=cur.usdTo; save("rt_currency",state.currency); save("rt_usdTo",state.usdTo); refreshAll(); });
+  if(!localStorage.getItem("rt_currency")){
+    try{ const loc=Intl.DateTimeFormat().resolvedOptions().locale||navigator.language||""; const region=(loc.split("-")[1]||loc.split("_")[1]||"").toUpperCase();
+      const map={US:"USD",GB:"GBP",UK:"GBP",IE:"EUR",FR:"EUR",DE:"EUR",JP:"JPY",CA:"CAD",AU:"AUD"}; const code=map[region]||"USD"; sel.value=code; sel.dispatchEvent(new Event("change")); }catch{}
+  }
+}
+function initPremium(){
+  const wrap=$("#premiumSwitch");
+  wrap.addEventListener("click",e=>{ if(e.target.tagName!=="BUTTON")return; $$("#premiumSwitch button").forEach(b=>b.classList.remove("active")); e.target.classList.add("active"); state.premium=e.target.dataset.val==="yes"; save("rt_prem",state.premium); refreshAll(); });
+  const btn=wrap.querySelector(`button[data-val="${state.premium?"yes":"no"}"]`); if(btn)btn.classList.add("active");
+}
+function initInfoToggles(){ $$(".info").forEach(b=> b.addEventListener("click",()=>{ const box=document.getElementById(b.dataset.target); box.classList.toggle("hidden"); })); }
+function initDevEx(){
+  const seg=$("#devex .seg");
+  seg.addEventListener("click",e=>{ const b=e.target.closest(".segbtn"); if(!b)return; $$("#devex .segbtn").forEach(x=>x.classList.remove("active")); b.classList.add("active"); state.rateMode=b.dataset.rate; save("rt_rateMode",state.rateMode); computeDevEx(); pulseAt(b); });
+  const initBtn=seg.querySelector(`.segbtn[data-rate="${state.rateMode}"]`)||seg.firstElementChild; initBtn.classList.add("active");
+  $("#earnedRobux").value=state.earned||""; $("#earnedRobux").addEventListener("input",()=>{ state.earned=$("#earnedRobux").value; save("rt_earned",state.earned); computeDevEx(); });
+}
+function initTax(){
+  $("#taxBase").value=state.taxBase||""; $("#taxBase").addEventListener("input",()=>{ state.taxBase=$("#taxBase").value; save("rt_tax",state.taxBase); computeTax(); });
+  const btn=$("#splitBtn"); btn.addEventListener("click",()=>{ state.split=!state.split; btn.classList.toggle("active",state.split); btn.textContent="Split tax 50/50"; save("rt_split",state.split); computeTax(); pulseAt(btn); });
+  btn.classList.toggle("active",state.split); computeTax();
+}
+function initConv(){
+  const seg=$("#conv .seg");
+  seg.addEventListener("click",e=>{ const b=e.target.closest(".segbtn"); if(!b)return; $$("#conv .segbtn").forEach(x=>x.classList.remove("active")); b.classList.add("active");
+    state.convMode=b.dataset.mode; save("rt_convMode",state.convMode);
+    if(state.convMode==="r2fiat" && Number.isFinite(state.lastComputedRobux)) $("#robuxIn").value=state.lastComputedRobux;
+    if(state.convMode==="fiat2r" && Number.isFinite(state.lastComputedMoney)) $("#moneyIn").value=Number(state.lastComputedMoney.toFixed(2));
+    $("#fiat2r").classList.toggle("hidden",state.convMode!=="fiat2r"); $("#r2fiat").classList.toggle("hidden",state.convMode!=="r2fiat"); computeConv(); pulseAt(b);
+  });
+  const initBtn=seg.querySelector(`.segbtn[data-mode="${state.convMode}"]`)||seg.firstElementChild; initBtn.classList.add("active");
+  $("#fiat2r").classList.toggle("hidden",state.convMode!=="fiat2r"); $("#r2fiat").classList.toggle("hidden",state.convMode!=="r2fiat");
+  $("#moneyIn").value=state.moneyIn||""; $("#moneyIn").addEventListener("input",()=>{ state.moneyIn=$("#moneyIn").value; save("rt_moneyIn",state.moneyIn); computeConv(); });
+  $("#robuxIn").value=state.robuxIn||""; $("#robuxIn").addEventListener("input",()=>{ state.robuxIn=$("#robuxIn").value; save("rt_robuxIn",state.robuxIn); computeConv(); });
+  computeConv();
+}
+function initSettings(){
+  const panel=$("#settingsPanel"); $("#settingsBtn").addEventListener("click",()=> panel.classList.toggle("hidden")); $("#closeSettings").addEventListener("click",()=> panel.classList.add("hidden"));
+  $("#prefBackground").checked=state.effects.background!==false; $("#prefTrail").checked=state.effects.trail!==false; $("#prefPulses").checked=state.effects.pulses!==false; $("#prefBadge").checked=!!state.effects.badge;
+  $("#prefBackground").addEventListener("change",e=>{ state.effects.background=e.target.checked; save("rt_effects",state.effects); toggleBackground(); });
+  $("#prefTrail").addEventListener("change",e=>{ state.effects.trail=e.target.checked; save("rt_effects",state.effects); toggleTrail(); });
+  $("#prefPulses").addEventListener("change",e=>{ state.effects.pulses=e.target.checked; save("rt_effects",state.effects); });
+  $("#prefBadge").addEventListener("change",e=>{ state.effects.badge=e.target.checked; save("rt_effects",state.effects); computeConv(); });
+  $("#customFx").value=state.usdTo;
+  $("#applyFx").addEventListener("click",()=>{ const v=parseFloat($("#customFx").value); if(Number.isFinite(v)&&v>0){ state.usdTo=v; save("rt_usdTo",v); refreshAll(); }});
+  $("#resetFx").addEventListener("click",()=>{ const cur=CURRENCIES.find(c=>c.code===state.currency); state.usdTo=cur.usdTo; save("rt_usdTo",state.usdTo); $("#customFx").value=state.usdTo; refreshAll(); });
+}
+
+/* ========= Background + effects ========= */
+let bgAnimId,trailAnimId;
+function toggleBackground(){ const c=$("#universe"); if(state.effects.background===false){ cancelAnimationFrame(bgAnimId); c.getContext("2d").clearRect(0,0,c.width,c.height); return;} startBackground(); }
+function startBackground(){ const canvas=$("#universe"),ctx=canvas.getContext("2d"); const resize=()=>{canvas.width=innerWidth;canvas.height=innerHeight}; resize(); addEventListener("resize",resize);
+  const stars=Array.from({length:240},()=>({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*1.2+0.2,tw:Math.random()*Math.PI*2}));
+  (function loop(){ ctx.clearRect(0,0,canvas.width,canvas.height); stars.forEach(s=>{ s.tw+=0.03; const a=.3+.7*Math.abs(Math.sin(s.tw)); ctx.globalAlpha=a; ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,Math.PI*2); ctx.fillStyle="#fff"; ctx.fill(); }); bgAnimId=requestAnimationFrame(loop); })();
+}
+function pulseAt(el){ if(state.effects.pulses===false)return; const canvas=$("#universe"),ctx=canvas.getContext("2d"); const rect=canvas.getBoundingClientRect(); let x,y;
+  if(el&&el.getBoundingClientRect){ const r=el.getBoundingClientRect(); x=r.left+r.width/2-rect.left; y=r.top+r.height/2-rect.top; } else { x=canvas.width/2; y=canvas.height/2; }
+  const start=performance.now(); (function anim(t){ const dt=t-start,life=900,a=Math.max(0,1-dt/life); ctx.save(); ctx.globalAlpha=.3*a; ctx.beginPath(); ctx.arc(x,y,(dt/2),0,Math.PI*2); ctx.strokeStyle="#c4b5fd"; ctx.lineWidth=2; ctx.stroke(); ctx.restore(); if(dt<life)requestAnimationFrame(anim); })(start);
+}
+function toggleTrail(){ const c=$("#cursorTrail"); if(state.effects.trail===false){ cancelAnimationFrame(trailAnimId); c.getContext("2d").clearRect(0,0,c.width,c.height); removeEventListener("mousemove",onMoveTrail); return;} startTrail(); }
+function startTrail(){ const canvas=$("#cursorTrail"),ctx=canvas.getContext("2d"); const resize=()=>{canvas.width=innerWidth;canvas.height=innerHeight}; resize(); addEventListener("resize",resize);
+  const pool=[],stars=[]; function spawn(x,y,vx,vy){ const p=pool.pop()||{}; p.x=x;p.y=y;p.vx=vx;p.vy=vy;p.life=0;p.max=10000+Math.random()*6000;p.size=2+Math.random()*1.6;p.opacity=.12+Math.random()*.10; stars.push(p); }
+  window.onMoveTrail=e=>{ const x=e.clientX,y=e.clientY; const dx=(x-(window._lx||x)),dy=(y-(window._ly||y)); const dist=Math.hypot(dx,dy)||1,steps=Math.min(14,Math.ceil(dist/6));
+    for(let i=0;i<steps;i++){ const t=i/steps; const sx=(window._lx||x)+dx*t, sy=(window._ly||y)+dy*t; const speed=.08+Math.random()*.12; spawn(sx,sy,dx*speed,dy*speed); } window._lx=x; window._ly=y; };
+  addEventListener("mousemove",onMoveTrail,{passive:true}); (function loop(){ ctx.clearRect(0,0,canvas.width,canvas.height); for(let i=stars.length-1;i>=0;i--){ const s=stars[i]; s.life+=16; s.x+=s.vx; s.y+=s.vy; const fade=Math.max(0,1-s.life/s.max);
+    ctx.globalAlpha=s.opacity*fade; ctx.beginPath(); ctx.arc(s.x,s.y,s.size,0,Math.PI*2); ctx.fillStyle="#fff"; ctx.fill(); if(fade<=0){ pool.push(stars.splice(i,1)[0]); } } ctx.globalAlpha=1; trailAnimId=requestAnimationFrame(loop);} )();
+}
+
+/* ========= Boot ========= */
+function refreshAll(){ refreshCurrencyDecor(); computeDevEx(); computeTax(); computeConv(); save("rt_currency",state.currency); save("rt_usdTo",state.usdTo); }
+function boot(){ $$("input[type=number]").forEach(i=> i.addEventListener("wheel", e=> e.currentTarget.blur())); initCurrency(); initPremium(); initInfoToggles(); initDevEx(); initTax(); initConv(); initSettings(); refreshAll(); toggleBackground(); toggleTrail(); }
+document.addEventListener("DOMContentLoaded", boot);
+</script>
+</body>
+</html>
